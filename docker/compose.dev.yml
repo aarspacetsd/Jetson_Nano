@@ -1,0 +1,14 @@
+services:
+  eye-gesture-dev:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.dev
+      # (atau gunakan image yang sudah dipush: image: yourrepo/eye-gesture:latest)
+    network_mode: host
+    environment:
+      - DISPLAY=${DISPLAY}
+    volumes:
+      - ..:/app
+    devices:
+      - /dev/video0:/dev/video0
+

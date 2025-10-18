@@ -1,0 +1,10 @@
+# Di Nano, OpenCV dari apt (bukan pip). Di sini hanya py deps yang realistis tersedia.
+# Coba mediapipe terbaru yang kompatibel; bila wheel tak tersedia untuk JP4.6,
+# alternatif: mediapipe-runtime (tanpa tools dev lengkap) atau siapkan rute ONNX/ORT.
+mediapipe-runtime==0.10.11
+# opsi alternatif bila di lingkunganmu tersedia:
+# mediapipe==0.8.10.2
+# Untuk rute alternatif ONNX (opsional, bisa ditambah nanti):
+onnx==1.14.1
+onnxruntime==1.14.1
+

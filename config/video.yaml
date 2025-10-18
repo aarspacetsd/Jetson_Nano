@@ -1,0 +1,19 @@
+# Untuk laptop (USB cam)
+dev:
+  source: 0
+  width: 640
+  height: 480
+  fps: 30
+  backend: "cv2"  # v4l2 default
+
+# Untuk Jetson Nano (CSI cam via GStreamer)
+nano:
+  source: "gst"
+  pipeline: >
+    nvarguscamerasrc ! video/x-raw(memory:NVMM), width=640, height=480, framerate=30/1
+    ! nvvidconv ! video/x-raw, format=BGRx ! videoconvert ! video/x-raw, format=BGR
+    ! appsink drop=true max-buffers=1
+  width: 640
+  height: 480
+  fps: 30
+

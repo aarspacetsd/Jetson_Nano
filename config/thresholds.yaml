@@ -1,0 +1,7 @@
+ear_thr: 0.22          # mulai konservatif; kalibrasi per user
+mouth_thr: 0.55        # ratio vert/hor mulut; untuk emergency (nantinya)
+pupil_left_max: 0.35   # <0.35 => LEFT
+pupil_right_min: 0.65  # >0.65 => RIGHT
+debounce_frames: 3     # butuh N frame konsisten
+deadzone: 0.02         # anti flip-flop sekitar batas kiri/kanan
+

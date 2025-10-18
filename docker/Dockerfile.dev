@@ -1,0 +1,17 @@
+FROM python:3.10-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libglib2.0-0 libgl1 gstreamer1.0-tools gstreamer1.0-plugins-good gstreamer1.0-plugins-bad gstreamer1.0-gl \
+ && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+COPY deps/requirements.common.txt deps/requirements.dev.txt ./deps/
+RUN pip install --no-cache-dir -r deps/requirements.common.txt -r deps/requirements.dev.txt
+
+COPY . /app
+
+CMD ["python", "apps/run_dev.py"]
+

@@ -1,0 +1,26 @@
+# Pilih base image L4T yang cocok dengan JP 4.6.x
+FROM nvcr.io/nvidia/l4t-ml:r32.7.1-py3
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+
+# OpenCV dari apt (kompatibel JP4.6) + GStreamer
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    python3-pip python3-opencv \
+    gstreamer1.0-tools gstreamer1.0-plugins-good gstreamer1.0-plugins-bad gstreamer1.0-gl \
+ && rm -rf /var/lib/apt/lists/*
+
+# Pip modern (sering bantu kompatibilitas wheel)
+RUN python3 -m pip install --upgrade pip setuptools wheel
+
+WORKDIR /app
+COPY deps/requirements.common.txt deps/requirements.nano.txt ./deps/
+RUN pip3 install --no-cache-dir -r deps/requirements.common.txt -r deps/requirements.nano.txt || true
+
+# ^ jika mediapipe-runtime wheel tidak ada di repo untuk kombinasi ini, perintah di atas tetap lanjut.
+#   Nanti di runtime, apps/run_nano.py bisa fallback ke pipeline ONNX (opsional) bila import mediapipe gagal.
+
+COPY . /app
+
+CMD ["python3", "apps/run_nano.py"]
+
